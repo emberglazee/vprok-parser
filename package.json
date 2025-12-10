@@ -1,0 +1,26 @@
+{
+  "name": "vprok-parser",
+  "version": "0.0.1",
+  "description": "Parse product information from vprok.ru with Node.js and Puppeteer.",
+  "keywords": [
+    "Puppeteer"
+  ],
+  "homepage": "https://github.com/emberglazee/vprok-parser#readme",
+  "bugs": {
+    "url": "https://github.com/emberglazee/vprok-parser/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emberglazee/vprok-parser.git"
+  },
+  "license": "ISC",
+  "author": "emberglazee",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "tsx": "^4.21.0"
+  }
+}
