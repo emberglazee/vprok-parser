@@ -14,6 +14,18 @@ await page.setViewport({ width: 1280, height: 800 })
 logger.info('Navigating to vprok.ru...')
 await page.goto('https://www.vprok.ru/', { waitUntil: 'networkidle2' })
 
+try {
+	const h1Text = await page.$eval('h1', el => el.textContent)
+	logger.info(`Found h1: ${h1Text}`)
+	if (h1Text?.includes('Выполняется проверка')) {
+		logger.warn('Verification page detected, waiting for navigation...')
+		await page.waitForNavigation({ waitUntil: 'networkidle2' })
+		logger.info('Navigated to the main page.')
+	}
+} catch (err) {
+	logger.error(`Error: ${err instanceof Error ? err.message : String(err)}`)
+}
+
 logger.info('Taking a screenshot...')
 await page.screenshot({ path: 'vprok.png', fullPage: true })
 
