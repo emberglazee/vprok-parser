@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "description": "Parse product information from vprok.ru with Node.js and Puppeteer.",
   "keywords": [
-    "Puppeteer"
+    "puppeteer"
   ],
   "homepage": "https://github.com/emberglazee/vprok-parser#readme",
   "bugs": {
@@ -18,10 +18,22 @@
   "type": "module",
   "main": "src/index.ts",
   "scripts": {
-    "start": "tsx src/index.ts"
+    "start": "tsx src/index.ts",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "dependencies": {
     "chalk": "^5.6.2",
     "tsx": "^4.21.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@stylistic/eslint-plugin": "^5.6.1",
+    "@types/node": "^24.10.2",
+    "eslint": "^9.39.1",
+    "globals": "^16.5.0",
+    "jiti": "^2.6.1",
+    "prettier": "^3.7.4",
+    "typescript-eslint": "^8.49.0"
   }
 }
