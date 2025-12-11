@@ -6,6 +6,8 @@ import yargs from 'yargs'
 import { hideBin } from 'yargs/helpers'
 import { writeFile } from 'fs/promises'
 
+const outputFile = './products-api.txt'
+
 const argv = await yargs(hideBin(process.argv))
     .option('category-page', {
         alias: 'c',
@@ -91,7 +93,7 @@ for (const id of productIds) {
             outputString += `Ссылка на страницу товара: https://www.vprok.ru${product.url}\n`
             outputString += `Рейтинг: ${product.reviews?.rating || 'N/A'}\n`
             outputString += `Количество отзывов: ${product.reviews?.numberOfReviews || 0}\n`
-            outputString += `Цена: ${product.oldPrice || product.price}\n`
+            outputString += `Цена: ${product.price}\n`
             outputString += `Акционная цена: ${product.price || 'N/A'}\n`
             outputString += `Цена до акции: ${product.oldPrice || 'N/A'}\n`
             outputString += `Размер скидки: ${product.discountPercent ? `${product.discountPercent}%` : 'N/A'}\n`
@@ -105,7 +107,7 @@ for (const id of productIds) {
 }
 
 await browser.close()
-logger.info('Browser closed.')
+logger.ok('Browser closed.')
 
-await writeFile('product-api.txt', outputString)
-logger.info('Scraping finished. Data written to product.txt')
+await writeFile(outputFile, outputString)
+logger.ok(`Scraping finished. Data written to ${outputFile}.`)
