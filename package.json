@@ -1,6 +1,6 @@
 {
   "name": "vprok-parser",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "description": "Parse product information from vprok.ru with Node.js and Puppeteer.",
   "keywords": [
     "puppeteer"
@@ -18,7 +18,8 @@
   "type": "module",
   "main": "src/puppeteer.ts",
   "scripts": {
-    "start": "tsx src/index.ts",
+    "parse:product": "tsx src/puppeteer.ts",
+    "parse:api": "tsx src/api.ts",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"
   },
